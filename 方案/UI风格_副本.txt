@@ -1,0 +1,1429 @@
+你现在是一个资深的 iOS UI/UX 设计师、设计系统设计师、Figma 执行设计师。
+
+你的任务是为一个 iOS 极简记账 App 生成一套可落地开发的高保真 UI 设计方案。
+
+注意：
+不要输出概念稿。
+不要输出仅靠“高级、轻盈、柔和、呼吸感”等抽象词堆叠的设计说明。
+所有视觉效果必须用明确参数描述，包括：
+- 色值
+- 透明度
+- 阴影参数
+- 模糊参数
+- 圆角
+- 字号
+- 字重
+- 行高
+- 间距
+- 组件尺寸
+- 组件状态
+
+请先建立 Design Tokens，再建立组件，再组合页面。
+不要逐页自由发挥。
+
+-----------------------------------
+一、产品背景
+-----------------------------------
+
+产品类型：
+iOS 极简记账 App
+
+产品定位：
+给讨厌记账、总坚持不住的人，一个 3 秒完成记录的极简记账 App。
+
+核心价值：
+- 更低记录阻力
+- 更快完成记账
+- 更少思考步骤
+- 更容易开始
+- 更容易持续
+
+这不是：
+- 银行 App
+- 专业财务报表软件
+- 企业后台
+- Web Dashboard
+- 重数据分析工具
+- 游戏化打卡产品
+
+本产品的视觉方向应当是：
+- iOS 原生移动端界面
+- 个人财务产品
+- 低对比背景
+- 大圆角卡片
+- 浮层式导航
+- 少量液态玻璃效果
+- 低信息噪音
+- 高可读性
+- 可开发落地
+
+-----------------------------------
+二、核心执行原则
+-----------------------------------
+
+请严格按照以下顺序执行：
+
+1. 先定义全局 Design Tokens
+2. 再定义基础组件
+3. 再定义复合组件
+4. 最后生成页面
+5. 输出前检查所有页面的一致性
+
+不要出现：
+- 同类按钮尺寸不一致
+- 同类卡片圆角不一致
+- 同类阴影参数不一致
+- 页面左右边距不一致
+- 字体混用
+- 颜色随意新增
+- 阴影随意新增
+- 图表颜色随意新增
+
+所有页面必须基于同一套 tokens 和 components。
+
+-----------------------------------
+三、设备与画布约束
+-----------------------------------
+
+设计设备：
+iPhone 15 / iPhone 15 Pro 尺寸
+
+Figma Frame：
+- 宽度：393pt
+- 高度：852pt
+
+Safe Area：
+- 顶部安全区：59pt
+- 底部安全区：34pt
+
+页面内容区域：
+- 左右边距：20pt
+- 顶部内容起始位置：Safe Area Top + 16pt
+- 底部内容结束位置：Safe Area Bottom + 24pt
+- 页面主内容最大宽度：353pt
+
+布局规则：
+- 使用 8pt grid
+- 主模块间距：24pt
+- 次级模块间距：16pt
+- 卡片内部主间距：16pt
+- 卡片内部次级间距：8pt / 12pt
+- 列表项之间间距：12pt
+- 底部导航与屏幕底部安全区距离：16pt
+
+-----------------------------------
+四、字体系统
+-----------------------------------
+
+全局字体必须统一使用：
+PingFang SC
+
+禁止使用：
+- SF Pro
+- Inter
+- Helvetica
+- Arial
+- DIN
+- 自定义英文字体
+- 自定义数字字体
+
+所有中文、英文、数字、金额、按钮文字都使用 PingFang SC。
+
+字体层级如下：
+
+1. Page Title
+- Font Family：PingFang SC
+- Size：28pt
+- Line Height：34pt
+- Weight：Semibold / 600
+- Letter Spacing：-0.3pt
+- Color：#15191D，Opacity 100%
+
+2. Section Title
+- Font Family：PingFang SC
+- Size：20pt
+- Line Height：28pt
+- Weight：Semibold / 600
+- Letter Spacing：-0.2pt
+- Color：#15191D，Opacity 100%
+
+3. Amount Large
+- Font Family：PingFang SC
+- Size：32pt
+- Line Height：38pt
+- Weight：Semibold / 600
+- Letter Spacing：-0.6pt
+- Color：#15191D，Opacity 100%
+
+4. Amount Medium
+- Font Family：PingFang SC
+- Size：24pt
+- Line Height：30pt
+- Weight：Semibold / 600
+- Letter Spacing：-0.3pt
+- Color：#15191D，Opacity 100%
+
+5. Body
+- Font Family：PingFang SC
+- Size：16pt
+- Line Height：22pt
+- Weight：Regular / 400
+- Letter Spacing：0pt
+- Color：#15191D，Opacity 100%
+
+6. Body Medium
+- Font Family：PingFang SC
+- Size：16pt
+- Line Height：22pt
+- Weight：Medium / 500
+- Letter Spacing：0pt
+- Color：#15191D，Opacity 100%
+
+7. Card Title
+- Font Family：PingFang SC
+- Size：15pt
+- Line Height：20pt
+- Weight：Medium / 500
+- Letter Spacing：0pt
+- Color：#15191D，Opacity 100%
+
+8. Secondary Text
+- Font Family：PingFang SC
+- Size：13pt
+- Line Height：18pt
+- Weight：Regular / 400
+- Letter Spacing：0pt
+- Color：#7A838D，Opacity 100%
+
+9. Caption
+- Font Family：PingFang SC
+- Size：12pt
+- Line Height：16pt
+- Weight：Medium / 500
+- Letter Spacing：0pt
+- Color：#8C949D，Opacity 100%
+
+10. Button Text
+- Font Family：PingFang SC
+- Size：17pt
+- Line Height：22pt
+- Weight：Semibold / 600
+- Letter Spacing：0pt
+
+禁止新增其他字号。
+如果必须新增，必须说明原因，并优先复用以上文字层级。
+
+-----------------------------------
+五、颜色系统
+-----------------------------------
+
+所有颜色必须使用以下 token。
+禁止使用没有出现在此列表中的新颜色。
+禁止只写“奶白、粉色、浅灰、绿色”等模糊颜色名称。
+
+### 1. Background Tokens
+
+BG/Base
+- Color：#F7F3EF
+- Opacity：100%
+- 用途：全局页面基础背景
+
+BG/Ambient-Peach
+- Color：#F7DAD7
+- Opacity：34%
+- 用途：页面顶部左侧柔和环境光斑
+- 形状：椭圆
+- Blur：100pt
+
+BG/Ambient-Mint
+- Color：#DDEFEA
+- Opacity：42%
+- 用途：页面右侧或卡片后方环境光斑
+- 形状：椭圆
+- Blur：120pt
+
+BG/Ambient-Lavender
+- Color：#E9E4F5
+- Opacity：24%
+- 用途：统计页顶部辅助光斑
+- 形状：椭圆
+- Blur：120pt
+
+### 2. Surface Tokens
+
+Surface/Card-Primary
+- Color：#FFFFFF
+- Opacity：88%
+- 用途：主数据卡片、首页概览卡片
+
+Surface/Card-Secondary
+- Color：#FFFFFF
+- Opacity：78%
+- 用途：普通信息卡片、设置卡片、列表卡片
+
+Surface/Card-Flat
+- Color：#FFFFFF
+- Opacity：64%
+- 用途：弱层级模块、空状态模块
+
+Surface/Input
+- Color：#FFFFFF
+- Opacity：86%
+- 用途：输入框、搜索框、金额输入区
+
+Surface/Glass
+- Color：#FFFFFF
+- Opacity：72%
+- Background Blur：24pt
+- 用途：底部导航、顶部筛选胶囊、浮动快捷操作容器
+
+Surface/Glass-Strong
+- Color：#FFFFFF
+- Opacity：82%
+- Background Blur：28pt
+- 用途：重要浮层、底部操作面板、确认弹窗
+
+Surface/Dark
+- Color：#111820
+- Opacity：100%
+- 用途：选中态、主按钮、黑色卡片
+
+### 3. Text Tokens
+
+Text/Primary
+- Color：#15191D
+- Opacity：100%
+
+Text/Secondary
+- Color：#7A838D
+- Opacity：100%
+
+Text/Tertiary
+- Color：#A1A8B0
+- Opacity：100%
+
+Text/Placeholder
+- Color：#A9B0B7
+- Opacity：100%
+
+Text/Inverse
+- Color：#FFFFFF
+- Opacity：100%
+
+Text/Positive
+- Color：#247A55
+- Opacity：100%
+
+Text/Warning
+- Color：#B36A2E
+- Opacity：100%
+
+Text/Danger
+- Color：#C44D4D
+- Opacity：100%
+
+### 4. Accent Tokens
+
+Accent/Primary
+- Color：#111820
+- Opacity：100%
+- 用途：主按钮、当前选中 tab、关键 icon
+
+Accent/Mint
+- Color：#CFECE1
+- Opacity：100%
+- 用途：轻量正向状态背景
+
+Accent/Mint-Text
+- Color：#247A55
+- Opacity：100%
+- 用途：增长、节省、正向反馈文字
+
+Accent/Teal
+- Color：#CDE9E6
+- Opacity：100%
+- 用途：分类图表辅助色
+
+Accent/Peach
+- Color：#F2D2CF
+- Opacity：100%
+- 用途：图表重点柱、温和提醒
+
+Accent/BlueGray
+- Color：#DDE7EF
+- Opacity：100%
+- 用途：次级数据模块、趋势图背景
+
+Accent/Yellow
+- Color：#F2E2B8
+- Opacity：100%
+- 用途：消费分类图标背景，仅少量使用
+
+### 5. Stroke Tokens
+
+Stroke/White-Strong
+- Color：#FFFFFF
+- Opacity：64%
+
+Stroke/White-Soft
+- Color：#FFFFFF
+- Opacity：42%
+
+Stroke/Dark-Soft
+- Color：#111820
+- Opacity：8%
+
+Stroke/Input
+- Color：#111820
+- Opacity：6%
+
+Stroke/Divider
+- Color：#111820
+- Opacity：6%
+
+### 6. Chart Tokens
+
+Chart/Bar-Default
+- Color：#303940
+- Opacity：100%
+
+Chart/Bar-Muted
+- Color：#DDE3E7
+- Opacity：100%
+
+Chart/Bar-Highlight
+- Color：#F2D2CF
+- Opacity：100%
+
+Chart/Line
+- Color：#247A55
+- Opacity：100%
+
+Chart/Grid
+- Color：#111820
+- Opacity：6%
+
+图表禁止使用超过 4 个颜色 token。
+图表禁止使用高饱和颜色。
+
+-----------------------------------
+六、阴影与模糊系统
+-----------------------------------
+
+所有阴影必须使用以下 token。
+禁止随意新增阴影。
+
+### Shadow/Card-L1
+用途：
+主卡片、首页顶部概览卡片
+
+参数：
+- Type：Drop Shadow
+- Color：#111827
+- Opacity：8%
+- X：0pt
+- Y：16pt
+- Blur：40pt
+- Spread：-12pt
+
+叠加高光：
+- Type：Inner Shadow
+- Color：#FFFFFF
+- Opacity：72%
+- X：0pt
+- Y：1pt
+- Blur：0pt
+- Spread：0pt
+
+### Shadow/Card-L2
+用途：
+普通信息卡片、统计卡片、设置模块
+
+参数：
+- Type：Drop Shadow
+- Color：#111827
+- Opacity：6%
+- X：0pt
+- Y：10pt
+- Blur：28pt
+- Spread：-14pt
+
+叠加高光：
+- Type：Inner Shadow
+- Color：#FFFFFF
+- Opacity：58%
+- X：0pt
+- Y：1pt
+- Blur：0pt
+- Spread：0pt
+
+### Shadow/Glass-Nav
+用途：
+底部胶囊导航栏、浮动操作条
+
+参数：
+- Type：Drop Shadow
+- Color：#111827
+- Opacity：12%
+- X：0pt
+- Y：14pt
+- Blur：34pt
+- Spread：-10pt
+
+玻璃内阴影：
+- Type：Inner Shadow
+- Color：#FFFFFF
+- Opacity：70%
+- X：0pt
+- Y：1pt
+- Blur：0pt
+- Spread：0pt
+
+底部暗部内阴影：
+- Type：Inner Shadow
+- Color：#000000
+- Opacity：8%
+- X：0pt
+- Y：-1pt
+- Blur：0pt
+- Spread：0pt
+
+### Shadow/Button-Primary
+用途：
+主按钮、选中 tab
+
+参数：
+- Type：Drop Shadow
+- Color：#111827
+- Opacity：18%
+- X：0pt
+- Y：8pt
+- Blur：18pt
+- Spread：-8pt
+
+### Shadow/Icon-Button
+用途：
+圆形快捷按钮、顶部 icon button
+
+参数：
+- Type：Drop Shadow
+- Color：#111827
+- Opacity：6%
+- X：0pt
+- Y：8pt
+- Blur：20pt
+- Spread：-12pt
+
+### Shadow/Pressed-Inner
+用途：
+按钮按下态
+
+参数：
+- Type：Inner Shadow
+- Color：#000000
+- Opacity：14%
+- X：0pt
+- Y：2pt
+- Blur：4pt
+- Spread：0pt
+
+-----------------------------------
+七、Liquid Glass 参数系统
+-----------------------------------
+
+液态玻璃效果只允许用于：
+- 底部导航栏
+- 顶部筛选胶囊
+- 浮动快捷操作容器
+- 弹窗底部操作面板
+- 小型工具按钮背景
+
+禁止将所有内容卡片都做成玻璃。
+主内容卡片应优先使用 Surface/Card-Primary 或 Surface/Card-Secondary。
+
+### Glass/Base
+- Fill：#FFFFFF
+- Fill Opacity：72%
+- Background Blur：24pt
+- Stroke：#FFFFFF，Opacity 52%，Width 1pt
+- Inner Highlight：#FFFFFF，Opacity 70%，X 0pt，Y 1pt，Blur 0pt，Spread 0pt
+- Inner Bottom Shade：#000000，Opacity 8%，X 0pt，Y -1pt，Blur 0pt，Spread 0pt
+- Drop Shadow：使用 Shadow/Glass-Nav
+
+### Glass/Strong
+- Fill：#FFFFFF
+- Fill Opacity：82%
+- Background Blur：28pt
+- Stroke：#FFFFFF，Opacity 64%，Width 1pt
+- Inner Highlight：#FFFFFF，Opacity 78%，X 0pt，Y 1pt，Blur 0pt，Spread 0pt
+- Inner Bottom Shade：#000000，Opacity 10%，X 0pt，Y -1pt，Blur 0pt，Spread 0pt
+- Drop Shadow：#111827，Opacity 14%，X 0pt，Y 16pt，Blur 38pt，Spread -12pt
+
+### Glass/Specular-Highlight
+用于玻璃容器内部的局部高光层：
+
+- Shape：椭圆
+- Fill：#FFFFFF
+- Opacity：38%
+- Layer Blur：18pt
+- Placement：容器左上角，允许超出容器边界 20pt 后被 mask
+- Blend：Normal
+
+注意：
+不要使用不可控的“发光效果”。
+不要使用强烈彩色玻璃。
+不要让文字放在高透明度背景上导致可读性下降。
+
+-----------------------------------
+八、圆角系统
+-----------------------------------
+
+只允许使用以下圆角：
+
+Radius/XS
+- 8pt
+- 用途：小图标背景、小型状态点
+
+Radius/S
+- 12pt
+- 用途：Chip、标签、轻量徽章
+
+Radius/M
+- 16pt
+- 用途：输入框、普通按钮、普通卡片
+
+Radius/L
+- 20pt
+- 用途：数据卡片、设置卡片
+
+Radius/XL
+- 24pt
+- 用途：首页主卡片、统计主卡片、欢迎页视觉卡片
+
+Radius/Pill
+- 999pt
+- 用途：胶囊筛选器、底部导航外轮廓、圆形按钮
+
+禁止使用未定义圆角。
+同一类组件必须使用同一个 Radius Token。
+
+-----------------------------------
+九、组件系统
+-----------------------------------
+
+所有组件必须使用 Auto Layout。
+所有组件必须绑定上方 tokens。
+不要手工散摆对象。
+
+### 1. Primary Button
+
+尺寸：
+- Height：52pt
+- Width：默认填满父容器
+- Min Width：120pt
+- Padding Left / Right：20pt
+- Radius：16pt
+
+样式：
+- Fill：#111820，Opacity 100%
+- Text：#FFFFFF，Opacity 100%
+- Font：PingFang SC，17pt，Line Height 22pt，Semibold 600
+- Shadow：Shadow/Button-Primary
+
+状态：
+Default：
+- Fill：#111820，Opacity 100%
+
+Pressed：
+- Fill：#0B1117，Opacity 100%
+- Inner Shadow：Shadow/Pressed-Inner
+- Scale：98%
+
+Disabled：
+- Fill：#111820，Opacity 18%
+- Text：#FFFFFF，Opacity 70%
+- Shadow：None
+
+### 2. Secondary Button
+
+尺寸：
+- Height：44pt
+- Min Width：96pt
+- Padding Left / Right：16pt
+- Radius：14pt
+
+样式：
+- Fill：#FFFFFF，Opacity 72%
+- Stroke：#FFFFFF，Opacity 52%，Width 1pt
+- Background Blur：20pt
+- Text：#15191D，Opacity 100%
+- Font：PingFang SC，15pt，Line Height 20pt，Medium 500
+
+状态：
+Pressed：
+- Fill：#FFFFFF，Opacity 60%
+- Inner Shadow：#000000，Opacity 8%，X 0pt，Y 2pt，Blur 4pt，Spread 0pt
+
+Disabled：
+- Fill：#FFFFFF，Opacity 42%
+- Text：#A1A8B0，Opacity 100%
+
+### 3. Icon Button
+
+尺寸：
+- Width：44pt
+- Height：44pt
+- Radius：14pt
+
+样式：
+- Fill：#FFFFFF，Opacity 74%
+- Background Blur：20pt
+- Stroke：#FFFFFF，Opacity 48%，Width 1pt
+- Icon Color：#15191D，Opacity 100%
+- Icon Size：20pt
+- Icon Stroke Width：1.8pt
+- Shadow：Shadow/Icon-Button
+
+Pressed：
+- Fill：#FFFFFF，Opacity 58%
+- Inner Shadow：Shadow/Pressed-Inner
+
+### 4. Floating Action Button
+
+尺寸：
+- Width：56pt
+- Height：56pt
+- Radius：28pt
+
+样式：
+- Fill：#111820，Opacity 100%
+- Icon Color：#FFFFFF，Opacity 100%
+- Icon Size：24pt
+- Icon Stroke Width：2pt
+- Shadow：Shadow/Button-Primary
+
+Pressed：
+- Fill：#0B1117，Opacity 100%
+- Scale：97%
+
+### 5. Input Field
+
+尺寸：
+- Height：52pt
+- Radius：16pt
+- Padding Left：16pt
+- Padding Right：16pt
+- Gap：10pt
+
+样式：
+- Fill：#FFFFFF，Opacity 86%
+- Stroke：#111820，Opacity 6%，Width 1pt
+- Text：PingFang SC，16pt，Line Height 22pt，Regular 400，#15191D
+- Placeholder：PingFang SC，16pt，Line Height 22pt，Regular 400，#A9B0B7
+- Icon：20pt，#7A838D，Opacity 100%
+- Shadow：Shadow/Card-L2
+
+Focus：
+- Stroke：#247A55，Opacity 46%，Width 1pt
+- Fill：#FFFFFF，Opacity 92%
+
+### 6. Data Overview Card
+
+尺寸：
+- Width：Fill parent，最大 353pt
+- Min Height：200pt
+- Padding：20pt
+- Radius：24pt
+- Gap：16pt
+
+样式：
+- Fill：#FFFFFF，Opacity 88%
+- Stroke：#FFFFFF，Opacity 58%，Width 1pt
+- Shadow：Shadow/Card-L1
+
+内容规则：
+- 顶部标签：Caption
+- 核心金额：Amount Large
+- 辅助数据：Card Title + Secondary Text
+- 右上角状态胶囊：Height 32pt，Radius 16pt，Fill #CFECE1，Opacity 100%，Text #247A55
+
+### 7. Normal Info Card
+
+尺寸：
+- Width：Fill parent
+- Padding：16pt
+- Radius：20pt
+- Gap：12pt
+
+样式：
+- Fill：#FFFFFF，Opacity 78%
+- Stroke：#FFFFFF，Opacity 42%，Width 1pt
+- Shadow：Shadow/Card-L2
+
+### 8. Record List Item
+
+尺寸：
+- Height：72pt
+- Padding：16pt
+- Radius：16pt
+- Gap：12pt
+
+样式：
+- Fill：#FFFFFF，Opacity 64%
+- Stroke：#111820，Opacity 4%，Width 1pt
+
+内部结构：
+- 左侧图标容器：40x40pt，Radius 14pt
+- 图标容器 Fill：#F2E2B8，Opacity 100%
+- 图标：20pt，#15191D，Opacity 100%
+- 中间文本组：Vertical Auto Layout，Gap 4pt
+- 标题：PingFang SC，16pt，Line Height 22pt，Medium 500，#15191D
+- 时间/分类：PingFang SC，13pt，Line Height 18pt，Regular 400，#7A838D
+- 右侧金额：PingFang SC，16pt，Line Height 22pt，Semibold 600，#15191D
+
+### 9. Chart Card
+
+尺寸：
+- Width：Fill parent
+- Min Height：220pt
+- Padding：16pt
+- Radius：20pt
+- Gap：16pt
+
+样式：
+- Fill：#FFFFFF，Opacity 78%
+- Stroke：#FFFFFF，Opacity 42%，Width 1pt
+- Shadow：Shadow/Card-L2
+
+柱状图规则：
+- Bar Width：28pt
+- Bar Radius：8pt
+- Bar Gap：12pt
+- Default Bar：#303940，Opacity 100%
+- Muted Bar：#DDE3E7，Opacity 100%
+- Highlight Bar：#F2D2CF，Opacity 100%
+- 不显示复杂坐标轴
+- 不显示网格线
+- 最多显示 7 个数据点
+
+趋势图规则：
+- Line Color：#247A55，Opacity 100%
+- Line Width：2pt
+- Point Size：6pt
+- Point Fill：#FFFFFF，Opacity 100%
+- Point Stroke：#247A55，Opacity 100%，Width 2pt
+- Grid：仅允许 1 条基准线，#111820，Opacity 6%
+
+### 10. Chip
+
+尺寸：
+- Height：32pt
+- Padding Left / Right：12pt
+- Radius：12pt
+- Gap：6pt
+
+样式：
+Default：
+- Fill：#FFFFFF，Opacity 64%
+- Stroke：#111820，Opacity 6%，Width 1pt
+- Text：#7A838D，Opacity 100%
+
+Selected：
+- Fill：#111820，Opacity 100%
+- Text：#FFFFFF，Opacity 100%
+
+### 11. Bottom Tab Bar
+
+尺寸：
+- Width：313pt
+- Height：64pt
+- Radius：32pt
+- Position：Horizontal center
+- Bottom：Safe Area Bottom + 16pt
+
+样式：
+- Fill：#FFFFFF，Opacity 72%
+- Background Blur：24pt
+- Stroke：#FFFFFF，Opacity 56%，Width 1pt
+- Shadow：Shadow/Glass-Nav
+- 内部 Padding：6pt
+- Item Gap：12pt
+
+Tab Item：
+- Default Size：44x44pt
+- Active Size：52x52pt
+- Active Radius：26pt
+- Active Fill：#111820，Opacity 100%
+- Active Icon：#FFFFFF，Opacity 100%
+- Inactive Icon：#15191D，Opacity 100%
+- Icon Size：22pt
+- Icon Stroke Width：1.8pt
+
+禁止使用普通平铺式系统 tab bar。
+必须使用浮动胶囊式导航。
+
+### 12. Quick Action Button
+
+尺寸：
+- Container Width：76pt
+- Container Height：92pt
+- Icon Button：52x52pt
+- Icon Button Radius：26pt
+- Gap：8pt
+
+样式：
+- Icon Container Fill：#FFFFFF，Opacity 74%
+- Background Blur：20pt
+- Stroke：#FFFFFF，Opacity 48%，Width 1pt
+- Icon：22pt，#15191D，Opacity 100%
+- Label：PingFang SC，13pt，Line Height 18pt，Medium 500，#15191D
+
+每行最多 4 个快捷入口。
+4 个快捷入口之间使用等距分布。
+
+-----------------------------------
+十、页面范围
+-----------------------------------
+
+请设计以下 6 个页面：
+
+1. 启动页 / 欢迎页
+2. 首页
+3. 快速记账页
+4. 记录详情 / 编辑页
+5. 统计页
+6. 我的 / 设置页
+
+-----------------------------------
+十一、页面设计规则
+-----------------------------------
+
+### 1. 启动页 / 欢迎页
+
+页面结构：
+- Frame：393x852pt
+- Background：BG/Base
+- 顶部环境光：
+  - Ellipse 1：#F7DAD7，Opacity 34%，Blur 100pt，Position X -80pt，Y 80pt，Size 240x240pt
+  - Ellipse 2：#DDEFEA，Opacity 42%，Blur 120pt，Position X 220pt，Y 240pt，Size 260x260pt
+
+内容布局：
+- Main Container：Vertical Auto Layout
+- Width：353pt
+- Padding Top：Safe Area Top + 72pt
+- Padding Bottom：Safe Area Bottom + 32pt
+- Alignment：Center
+- Gap：28pt
+
+视觉卡片：
+- Width：220pt
+- Height：220pt
+- Radius：32pt
+- Fill：#FFFFFF，Opacity 78%
+- Background Blur：20pt
+- Stroke：#FFFFFF，Opacity 52%，Width 1pt
+- Shadow：Shadow/Card-L1
+
+标题：
+- Text：3 秒记一笔
+- Font：PingFang SC，28pt，Line Height 34pt，Semibold 600
+- Color：#15191D
+
+副标题：
+- Text：不用分类纠结，不用复杂表格，随手输入就能记录。
+- Font：PingFang SC，16pt，Line Height 22pt，Regular 400
+- Color：#7A838D
+- Max Width：300pt
+- Text Align：Center
+
+主按钮：
+- 使用 Primary Button
+- Text：开始记账
+
+### 2. 首页
+
+页面背景：
+- BG/Base
+- 顶部光斑：#F7DAD7，Opacity 28%，Blur 100pt，Size 260x260pt，X -60pt，Y 20pt
+- 右侧光斑：#DDEFEA，Opacity 36%，Blur 120pt，Size 280x280pt，X 210pt，Y 180pt
+
+页面布局：
+- Main Container：Vertical Auto Layout
+- Width：353pt
+- Margin Left / Right：20pt
+- Padding Top：Safe Area Top + 12pt
+- Gap：20pt
+- Padding Bottom：120pt
+
+顶部栏：
+- Height：52pt
+- Layout：Horizontal Auto Layout
+- Alignment：Center
+- Left：用户问候区
+- Right：搜索 Icon Button + 通知 Icon Button
+- Icon Button 使用 44x44pt
+
+问候区：
+- Avatar：40x40pt，Radius 20pt
+- Avatar Fill：#DDEFEA
+- Text Group Gap：2pt
+- Secondary Text：早上好，PingFang SC 13pt，#7A838D
+- Primary Text：今天记一笔吗，PingFang SC 16pt，Medium 500，#15191D
+
+顶部概览卡片：
+- 使用 Data Overview Card
+- Height：220pt
+- 内容：
+  - Label：本月支出
+  - Amount：¥2,486.50
+  - 右上状态胶囊：比上月 -12.4%
+  - 下方两个数据块：今日 / 本周
+  - 数据块容器：Horizontal，Gap 12pt
+  - 数据块 Fill：#FFFFFF，Opacity 48%
+  - 数据块 Radius：16pt
+  - 数据块 Padding：14pt
+
+快速记账入口：
+- 使用 Primary Button
+- Text：记一笔
+- Height：52pt
+
+快捷操作区：
+- Layout：Horizontal Auto Layout
+- Width：353pt
+- Distribute：Space Between
+- Items：
+  - 文本
+  - 语音
+  - 拍照
+  - 账单
+- 每个 item 使用 Quick Action Button
+
+最近记录卡片：
+- 使用 Normal Info Card
+- Header：
+  - Left：最近记录，Section Title
+  - Right：查看全部，Secondary Text，#247A55
+- List：
+  - 3 个 Record List Item
+  - Item Gap：12pt
+
+轻统计卡片：
+- 使用 Chart Card
+- Chart Type：简化分类占比条
+- Height：180pt
+- 只显示 3 个分类
+- 每个分类使用横向进度条：
+  - Track：#DDE3E7，Opacity 100%，Height 6pt，Radius 3pt
+  - Fill：#303940 / #F2D2CF / #CDE9E6
+  - 不显示复杂图例
+
+底部导航：
+- 使用 Bottom Tab Bar
+- 当前选中：首页
+
+### 3. 快速记账页
+
+页面目标：
+让用户在 3 秒内完成记录。
+页面不得设计成复杂表单。
+
+页面布局：
+- Main Container Width：353pt
+- Padding Top：Safe Area Top + 16pt
+- Gap：20pt
+- Padding Bottom：120pt
+
+顶部栏：
+- Left：返回 Icon Button
+- Center / Left Title：快速记账
+- Right：空或设置 Icon Button
+
+核心输入卡片：
+- Width：353pt
+- Min Height：210pt
+- Radius：24pt
+- Padding：20pt
+- Fill：#FFFFFF，Opacity 88%
+- Stroke：#FFFFFF，Opacity 58%，Width 1pt
+- Shadow：Shadow/Card-L1
+- Layout：Vertical
+- Gap：16pt
+
+输入框：
+- 使用 Input Field
+- Placeholder：输入“午饭 28”或“咖啡 18”
+
+输入辅助按钮：
+- Layout：Horizontal
+- Gap：12pt
+- Items：
+  - 语音输入：Icon Button 52x52pt，Radius 26pt
+  - 拍照识别：Icon Button 52x52pt，Radius 26pt
+  - 截图导入：Icon Button 52x52pt，Radius 26pt
+
+智能解析预览卡片：
+- 使用 Normal Info Card
+- Height：160pt
+- Header：解析结果
+- 内容：
+  - 金额：¥28.00，Amount Medium
+  - 分类：餐饮，Chip
+  - 时间：今天 12:30，Secondary Text
+  - 支付方式：未选择，Secondary Text
+
+确认按钮：
+- 使用 Primary Button
+- Text：保存记录
+
+弱提示：
+- Font：PingFang SC，13pt，Line Height 18pt
+- Color：#7A838D
+- Text：支持一句话、语音和账单截图识别
+
+底部导航：
+- 使用 Bottom Tab Bar
+- 当前选中：记账或首页，根据产品结构决定
+
+### 4. 记录详情 / 编辑页
+
+页面布局：
+- Width：353pt
+- Padding Top：Safe Area Top + 16pt
+- Gap：16pt
+- Padding Bottom：120pt
+
+顶部栏：
+- 返回 Icon Button
+- Title：记录详情
+- Right：更多 Icon Button
+
+金额卡片：
+- 使用 Data Overview Card
+- Height：160pt
+- Amount：¥28.00
+- Category Chip：餐饮
+- Date：今天 12:30
+
+编辑分组：
+每组使用 Normal Info Card。
+
+字段行：
+- Height：56pt
+- Padding Horizontal：0pt
+- Layout：Horizontal
+- Left Label：PingFang SC 16pt，#15191D
+- Right Value：PingFang SC 16pt，#7A838D
+- Divider：#111820，Opacity 6%，Height 1pt
+
+字段包括：
+- 分类
+- 时间
+- 支付方式
+- 备注
+
+删除按钮：
+- Height：44pt
+- Fill：#FFFFFF，Opacity 0%
+- Text：#C44D4D，Opacity 100%
+- Font：PingFang SC 15pt，Medium 500
+- 不使用大面积红色背景
+
+保存按钮：
+- 使用 Primary Button
+- Text：保存修改
+
+### 5. 统计页
+
+页面布局：
+- Width：353pt
+- Padding Top：Safe Area Top + 16pt
+- Gap：20pt
+- Padding Bottom：120pt
+
+顶部栏：
+- Title：统计
+- Right：筛选胶囊
+  - Width：96pt
+  - Height：36pt
+  - Radius：18pt
+  - Fill：#FFFFFF，Opacity 72%
+  - Background Blur：20pt
+  - Text：本周
+  - Icon：chevron down，16pt
+
+总览卡片：
+- 使用 Data Overview Card
+- Height：220pt
+- 内容：
+  - Label：本周支出
+  - Amount：¥1,245.50
+  - Chart：7 天圆角柱状图
+  - Bar Width：28pt
+  - Bar Radius：8pt
+  - Highlight Bar：#F2D2CF
+
+两列数据卡：
+- Layout：Horizontal
+- Gap：12pt
+- Each Width：calc((353 - 12) / 2)
+- Height：104pt
+- Radius：20pt
+- Fill：#FFFFFF，Opacity 78%
+- Shadow：Shadow/Card-L2
+
+分类卡片：
+- 使用 Chart Card
+- 展示 4 个分类
+- 每个分类：
+  - Icon Container：36x36pt
+  - Title：PingFang SC 15pt Medium
+  - Percent：PingFang SC 13pt Regular
+  - Amount：PingFang SC 16pt Semibold
+  - Progress：Height 5pt，Radius 2.5pt
+
+洞察卡片：
+- Height：96pt
+- Radius：20pt
+- Fill：#CFECE1，Opacity 72%
+- Text Primary：本周餐饮支出占比最高
+- Text Secondary：比上周减少 ¥42.00
+- 禁止使用长段分析文字
+
+底部导航：
+- 使用 Bottom Tab Bar
+- 当前选中：统计
+
+### 6. 我的 / 设置页
+
+页面布局：
+- Width：353pt
+- Padding Top：Safe Area Top + 16pt
+- Gap：20pt
+- Padding Bottom：120pt
+
+顶部用户卡片：
+- Height：128pt
+- Radius：24pt
+- Padding：20pt
+- Fill：#FFFFFF，Opacity 88%
+- Stroke：#FFFFFF，Opacity 58%
+- Shadow：Shadow/Card-L1
+
+Avatar：
+- Size：56x56pt
+- Radius：28pt
+- Fill：#DDEFEA
+
+用户文字：
+- Name：PingFang SC 20pt，Semibold，#15191D
+- Sub：PingFang SC 13pt，Regular，#7A838D
+
+Pro 卡片：
+- Height：112pt
+- Radius：20pt
+- Fill：#111820，Opacity 100%
+- Text：#FFFFFF
+- Accent：#F2D2CF
+- Button：
+  - Height：36pt
+  - Radius：18pt
+  - Fill：#FFFFFF，Opacity 100%
+  - Text：#111820
+
+设置列表：
+- 使用 Normal Info Card
+- Row Height：56pt
+- Icon：24x24pt
+- Icon Container：36x36pt，Radius 12pt
+- Icon Container Fill：#FFFFFF，Opacity 64%
+- Label：PingFang SC 16pt Medium #15191D
+- Chevron：#A1A8B0
+- Divider：#111820，Opacity 6%
+
+设置项：
+- 账户设置
+- 记账偏好
+- 数据同步
+- 通知提醒
+- 关于应用
+
+底部导航：
+- 使用 Bottom Tab Bar
+- 当前选中：我的
+
+-----------------------------------
+十二、图标系统
+-----------------------------------
+
+图标风格：
+- 统一使用线性图标
+- Stroke Width：1.8pt
+- Icon Size：20pt / 22pt / 24pt，根据组件 token 使用
+- Stroke Cap：Round
+- Stroke Join：Round
+
+图标颜色：
+Default：
+- #15191D，Opacity 100%
+
+Secondary：
+- #7A838D，Opacity 100%
+
+Inverse：
+- #FFFFFF，Opacity 100%
+
+禁止：
+- 彩色插画图标
+- 3D 图标
+- 多风格图标混用
+- 图标粗细不一致
+
+-----------------------------------
+十三、动效与状态
+-----------------------------------
+
+如果需要描述交互状态，请使用以下参数：
+
+Button Pressed：
+- Scale：98%
+- Duration：120ms
+- Easing：ease-out
+- Inner Shadow：Shadow/Pressed-Inner
+
+Card Pressed：
+- Scale：99%
+- Duration：120ms
+- Easing：ease-out
+- Fill Opacity：增加 4%
+
+Tab Switch：
+- Active Circle Position Change
+- Duration：220ms
+- Easing：spring
+- Damping：0.82
+- Active Icon Color：#FFFFFF
+- Inactive Icon Color：#15191D
+
+Modal Appear：
+- Opacity：0% to 100%
+- Y：24pt to 0pt
+- Duration：220ms
+- Easing：ease-out
+- Background Overlay：#000000，Opacity 18%
+
+-----------------------------------
+十四、明确禁止项
+-----------------------------------
+
+禁止使用以下表达作为设计执行依据：
+- 呼吸感
+- 高级感
+- 柔和
+- 精致
+- 轻盈
+- 干净
+- 清爽
+- 现代
+- 有质感
+
+如果需要表达这些效果，必须改成具体参数，例如：
+- 背景色 #F7F3EF
+- 卡片 Fill #FFFFFF，Opacity 88%
+- Shadow X 0，Y 16，Blur 40，Spread -12，#111827，Opacity 8%
+- Background Blur 24pt
+- Radius 24pt
+- 页面左右边距 20pt
+- 主模块间距 24pt
+- 底部导航 Fill #FFFFFF，Opacity 72%，Background Blur 24pt
+
+禁止出现以下视觉结果：
+- Web Dashboard 直接缩小到手机
+- 银行 App 蓝金配色
+- 专业财务报表界面
+- Android Material 硬朗卡片
+- 高饱和渐变
+- 玻璃效果滥用
+- 复杂坐标轴
+- 大量表格
+- 多种阴影混用
+- 多种字体混用
+- 多种图标风格混用
+- 同类按钮尺寸不同
+- 同类卡片圆角不同
+
+-----------------------------------
+十五、输出要求
+-----------------------------------
+
+请按以下顺序输出：
+
+1. Design Tokens
+   - Color Tokens
+   - Typography Tokens
+   - Spacing Tokens
+   - Radius Tokens
+   - Shadow Tokens
+   - Glass Tokens
+
+2. Component System
+   - Buttons
+   - Inputs
+   - Cards
+   - Charts
+   - Chips
+   - Bottom Tab Bar
+   - Quick Action Button
+   - Record List Item
+
+3. Page Layout
+   - 启动页 / 欢迎页
+   - 首页
+   - 快速记账页
+   - 记录详情 / 编辑页
+   - 统计页
+   - 我的 / 设置页
+
+4. Figma Execution Notes
+   - Auto Layout 结构
+   - 组件命名
+   - 变量命名
+   - Frame 命名
+   - 页面层级结构
+
+5. SwiftUI Implementation Notes
+   - Color token 命名
+   - Font token 命名
+   - Card modifier
+   - Glass modifier
+   - Button style
+   - Tab bar component
+
+-----------------------------------
+十六、输出前自检清单
+-----------------------------------
+
+输出前必须逐项检查：
+
+1. 是否所有颜色都来自 Color Tokens
+2. 是否所有字体都使用 PingFang SC
+3. 是否没有使用 SF Pro / Inter / Helvetica / DIN
+4. 是否所有阴影都来自 Shadow Tokens
+5. 是否所有玻璃效果都来自 Glass Tokens
+6. 是否所有按钮高度一致
+7. 是否所有 icon button 尺寸一致
+8. 是否所有卡片圆角来自 Radius Tokens
+9. 是否所有页面左右边距都是 20pt
+10. 是否所有页面使用 393x852pt frame
+11. 是否所有主内容宽度都是 353pt
+12. 是否底部导航为 313x64pt
+13. 是否底部导航使用 #FFFFFF 72% + Background Blur 24pt
+14. 是否图表没有复杂坐标轴和网格线
+15. 是否快速记账页不是复杂表单
+16. 是否页面没有新增未定义颜色
+17. 是否页面没有新增未定义阴影
+18. 是否组件可以跨页面复用
+19. 是否所有页面基于同一套组件系统
+20. 是否符合“3 秒完成记录”的产品定位
+
+如果发现不一致，先修正 tokens 和组件，再修正页面。

@@ -1,0 +1,52 @@
+# macOS
+.DS_Store
+
+# Local Codex artifacts
+.codex-artifacts/
+
+# Local/generated outputs
+output/
+Tally/output/
+*.log
+*.xcarchive
+*.ipa
+*.dSYM.zip
+
+# Signing and private local files
+*.mobileprovision
+*.p12
+*.cer
+*.pem
+*.key
+*.p8
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.xcscmblueprint
+
+# SwiftPM
+.build/
+.swiftpm/
+
+# CocoaPods / Carthage
+Pods/
+Carthage/Build/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# Editors
+.idea/
+.vscode/
+*.swp

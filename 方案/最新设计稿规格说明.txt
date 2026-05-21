@@ -1,0 +1,266 @@
+# Tally · 开发规格说明 (Dev Spec)
+
+本文档基于 `src/app/App.tsx` 当前设计稿生成，供 Codex / 前端开发按此实现。
+所有页面尺寸以 **iPhone 15 · 393 × 852 pt** 为基准。
+
+---
+
+## 1. 全局 Design Tokens
+
+### 1.1 色板 (const `T`)
+
+| Token | HEX | 用途 |
+|---|---|---|
+| `bg` | `#F7F3EF` | 全局基底暖白 |
+| `textPrimary` | `#15191D` | 主文字 |
+| `textSecondary` | `#7A838D` | 次级文字 |
+| `textTertiary` | `#A1A8B0` | 三级文字 / 辅助 |
+| `textPlaceholder` | `#A9B0B7` | 占位文字 |
+| `positive` | `#247A55` | 正向 / 收入 |
+| `danger` | `#C44D4D` | 危险 / 支出红 |
+| `dark` | `#111820` | 深色模块 / 主按钮底 |
+| `mint` | `#CFECE1` | 薄荷柔色 |
+| `teal` | `#CDE9E6` | 青色柔色 |
+| `peach` | `#F2D2CF` | 桃色柔色（辅助强调） |
+| `blueGray` | `#DDE7EF` | 蓝灰柔色 |
+| `yellow` | `#F2E2B8` | 黄柔色 |
+| `lavender` | `#E9E4F5` | 薰衣草柔色 |
+| `barDefault` | `#303940` | 图表主深色柱 |
+| `barMuted` | `#DDE3E7` | 图表浅柱 |
+| `divider` | `rgba(17,24,32,0.06)` | 分隔线 |
+
+### 1.2 品牌色 (Brand)
+
+| Token | HEX | 用途 |
+|---|---|---|
+| Brand Sage | `#7FC8AE` | Logo 圆点 / 品牌主绿 |
+| Brand Ink | `#1F2733` | Logo 笔画 / 字标 |
+| Accent Pink | `#E7C6C1` | 少量辅助强调 |
+
+### 1.3 字体
+
+```ts
+fontFamily: "'PingFang SC', 'PingFang TC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
+```
+
+- 所有中文与基础英文走 PingFang SC 系统栈。
+- 字号 / 行高 / 字重在页面描述里按组件标注。**不使用 Tailwind 的 `text-*` / `font-*` / `leading-*`**；全部以内联 `fontSize / fontWeight / lineHeight / letterSpacing` 控制。
+
+### 1.4 阴影 (const `shadows`)
+
+| Token | 值 |
+|---|---|
+| `cardL1` | `0 16px 40px -12px rgba(17,24,39,0.08), inset 0 1px 0 rgba(255,255,255,0.72)` |
+| `cardL2` | `0 10px 28px -14px rgba(17,24,39,0.06), inset 0 1px 0 rgba(255,255,255,0.58)` |
+| `glassNav` | `0 14px 34px -10px rgba(17,24,39,0.12), inset 0 1px 0 rgba(255,255,255,0.70), inset 0 -1px 0 rgba(0,0,0,0.08)` |
+| `buttonPrimary` | `0 8px 18px -8px rgba(17,24,39,0.18)` |
+| `iconButton` | `0 8px 20px -12px rgba(17,24,39,0.06)` |
+
+### 1.5 圆角
+
+- 手机外壳：`48pt`
+- 卡片大：`24–28pt`
+- 卡片中：`18–20pt`
+- 按钮 / Pill：`999pt`（全圆角）
+- iOS App Icon squircle：`size × 0.2237`
+
+---
+
+## 2. 统一背景氛围 (所有页面共用)
+
+所有页面底色 `#F7F3EF` + 三层暖白 → 鼠尾草的柔光斑叠加，定义在 `PhoneFrame` 内：
+
+```ts
+// Blob 1 — 左上 · 暖米杏
+{ left: -80, top: -40, width: 380, height: 380,
+  background: "#F3E4DE", opacity: 0.32, filter: "blur(130px)" }
+
+// Blob 2 — 右中 · 鼠尾草
+{ right: -90, top: 220, width: 420, height: 420,
+  background: "#CFE8DD", opacity: 0.62, filter: "blur(150px)" }
+
+// Blob 3 — 左下 · 暖白绿
+{ left: -60, bottom: -120, width: 340, height: 340,
+  background: "#E8EEE8", opacity: 0.50, filter: "blur(140px)" }
+```
+
+实现要点：Blob 必须 `position:absolute; pointerEvents:none; borderRadius:50%;` 放在状态栏 / 内容之下 (z-index: 0)。
+
+---
+
+## 3. iOS Chrome (PhoneFrame)
+
+- 画布：`393 × 852`，`borderRadius:48`，`overflow:hidden`。
+- 状态栏：高 `59`，内边距 `0 28px 10px`，时间 `15/600` 黑；5G、电量 icon 用小 SVG 组合。
+- 灵动岛：`124 × 36` 黑色 `#000`，`borderRadius:20`，顶部偏移 11。
+- Home Indicator：`134 × 5`，`#15191D`，`opacity:0.9`，`bottom:8`。
+- 外阴影：`0 40px 80px -30px rgba(17,24,39,0.25), 0 0 0 10px #1a1a1a, 0 0 0 11px #2a2a2a` （模拟机身边框）。
+
+---
+
+## 4. 品牌资产 (Logo)
+
+### 4.1 Tally Mark (One Entry)
+
+组件 `TallyMark({ size, strokeColor, dotColor, ghost })`：
+
+- 主笔画宽 `size × 0.48`，高 `size × 0.11`，`borderRadius = height / 2`
+- 圆点直径 `size × 0.22`
+- 笔画与圆点间距 `size × 0.06`
+- 虚影笔画（`ghost=true`）：宽 `主笔 × 0.52`，高 `主笔 × 0.72`，`opacity:0.18`，放在主笔上方 `size × 0.19`
+- 圆点投影：`0 dotD*0.08 dotD*0.2 -dotD*0.05 rgba(127,200,174,0.45)`
+
+默认色：`strokeColor = #1F2733`，`dotColor = #7FC8AE`。
+
+### 4.2 Tally Wordmark
+
+```ts
+fontFamily: PingFang SC
+fontSize:   40 (启动页)  / 可缩放
+fontWeight: 600
+letterSpacing: -size × 0.028
+lineHeight: 1
+color: #1F2733
+content: "Tally"
+```
+
+### 4.3 App Icon · Combined (主图标)
+
+组件 `AppIconCombined({ size })`：
+
+- 外框：`borderRadius = size × 0.2237`
+- 背景：`linear-gradient(155deg, #FBF7F2 0%, #F3EEE6 35%, #DCEBDF 75%, #A8D5C0 100%)`
+- 内阴影：`0 size*0.08 size*0.22 -size*0.08 rgba(17,24,39,0.18), inset 0 1px 0 rgba(255,255,255,0.7)`
+- 光斑 1：左上白色 `opacity 0.5`，`blur size × 0.14`
+- 光斑 2：右下鼠尾草 `opacity 0.45`，`blur size × 0.16`
+- 顶部：`TallyMark size=size*0.62`（深墨 + 鼠尾草点 + 虚影）
+- 底部：`Tally` 字标 `fontSize = size × 0.17`，`fontWeight 600`，色 `#1F2733`，`letterSpacing = -size × 0.005`
+- 顶底间距：`size × 0.06`
+
+---
+
+## 5. 页面规格
+
+### 5.1 Page 01 · 启动页 (Welcome)
+
+布局：视觉垂直居中。
+
+| 元素 | 规格 |
+|---|---|
+| TallyMark | `size=120`，深墨 `#1F2733` + 鼠尾草 `#7FC8AE`，`ghost=true` |
+| Wordmark | `Tally`，`fontSize 40 / weight 600 / color #1F2733`，与 Mark 间距 `4pt` |
+| 副标题 | `简单记账 · 清晰生活`，`fontSize 13 / weight 400 / lineHeight 18 / letterSpacing 0.4 / color #7A838D`，与 Wordmark 间距 `12pt` |
+| 版本号 | `v1.0.0`，`fontSize 12 / weight 500 / letterSpacing 0.6 / color #A1A8B0`，距底 `58pt`（Home Indicator 上方） |
+
+---
+
+### 5.2 Page 02 · 首页 (Home)
+
+| 区块 | 规格 |
+|---|---|
+| 顶部栏 `TopBar` | 高 `44`，左侧头像 / 品牌，右侧图标按钮 `IconBtn`（44×44 圆形，白色半透） |
+| 问候语块 | 标题 `fontSize 28 / weight 600 / letterSpacing -0.3 / color #15191D`；副标 `fontSize 13 / color #7A838D` |
+| 本月概览卡 | 背景 `#111820 (T.dark)`，`borderRadius 24`，内边距 `24`，阴影 `cardL1`；大数字 `fontSize 36 / weight 600 / color #FFFFFF`；标签 `fontSize 12 / color rgba(255,255,255,0.6)` |
+| 快捷分类 | 水平滑动 Chip，`padding 10px 16px`，`borderRadius 999`，背景 `#FFFFFF` 半透，`fontSize 13 / weight 500` |
+| 记录列表 | 白色卡片 `borderRadius 20`，`cardL2`；每条左 icon 44×44 彩色 chip，中主文 `15/600`，次 `12/400 #7A838D`，右金额 `15/600`（支出红 `#C44D4D` / 收入绿 `#247A55`） |
+| 底部液态玻璃导航 | 见 §6 BottomNav |
+
+---
+
+### 5.3 Page 03 · 快速记账 (QuickRecord)
+
+| 区块 | 规格 |
+|---|---|
+| TopBar | 左 ← `ArrowLeft size=20 strokeWidth=1.8`，标题 `快速记账 / 17 / 600`，右 `Settings` |
+| 核心输入卡 | 白卡 `borderRadius 28`，内边距 `28`，`cardL1`；巨型数字 `fontSize 56 / weight 600 / letterSpacing -1.2 / color #15191D`；下方币种 & 日期切换 |
+| 数字键盘 | 4×4 网格；按键 `borderRadius 18`，背景 `#FFFFFF`；数字 `fontSize 24 / weight 500`；功能键（删除 / 确认）深色 `#111820` |
+| 分类选择 | 横向 Chip 列表，已选项背景 `#1F2733 + 白字`，未选白卡 + 深字 |
+| 确认主按钮 | 高 `56`，圆角 `999`，背景 `#1F2733`，文字 `fontSize 16 / weight 600 / color #FFFFFF`，`shadows.buttonPrimary` |
+
+---
+
+### 5.4 Page 04 · 记录详情 / 编辑 (RecordDetail)
+
+| 区块 | 规格 |
+|---|---|
+| TopBar | 左 ←，中 `记录详情`，右 `MoreHorizontal` |
+| 金额头部 | 居中数字 `fontSize 48 / weight 600 / color #15191D`；下方分类 pill（彩色 12 token 系列）|
+| 信息行 | 标签 `13/400 #7A838D`，值 `15/500 #15191D`；分隔线 `rgba(17,24,32,0.06) 1px` |
+| 备注卡 | 白卡 `borderRadius 20`，内边距 `20`，`cardL2`；`fontSize 14 / lineHeight 22 / color #15191D` |
+| 操作区 | 主按钮 "保存" 同 §5.3；次按钮 "删除" `color #C44D4D`，透明底 |
+
+---
+
+### 5.5 Page 05 · 统计 (Stats)
+
+| 区块 | 规格 |
+|---|---|
+| TopBar | 左标题 `统计` `fontSize 28 / weight 600`，右切换月份 |
+| Segment | 分段控件 `周 / 月 / 年`，背景 `#FFFFFF`，选中 `#1F2733 + 白字`，圆角 `999` |
+| 主图表卡 | 白卡 `borderRadius 24`，`cardL1`；柱图主色 `#303940`，辅柱 `#DDE3E7`；轴文字 `12 / #A1A8B0` |
+| 分类占比 | 水平堆叠条，色取自 `mint / teal / peach / blueGray / yellow / lavender` 等柔色 token；分类名 `13/500`，金额 `13/600` |
+
+---
+
+### 5.6 Page 06 · 我的 (Profile)
+
+| 区块 | 规格 |
+|---|---|
+| 头像块 | 80×80 圆形，名字 `fontSize 20 / weight 600`，副标 `fontSize 13 / #7A838D` |
+| 会员卡 | 深色卡片 `#111820` + 金色细描边，皇冠 icon（Crown），按钮 `升级 Pro` |
+| 功能列表 | 白卡组，每行 `height 56`；左 icon 24 + 标题 `15/500`，右 `ChevronRight size=18 color #A1A8B0`；分隔线 `divider` |
+| 退出登录 | 按钮 `color #C44D4D`，居中 |
+
+---
+
+## 6. 底部液态玻璃导航 (BottomNav)
+
+- 宽 `393 - 32 = 361`，居中，距底 `24 + 5(home indicator)`。
+- 高 `64`，`borderRadius 999`。
+- 背景：`rgba(255,255,255,0.72)` + `backdrop-filter: blur(24px) saturate(180%)`。
+- 阴影：`shadows.glassNav`。
+- 项目：`Home / BarChart3 / (中央大 +) / User`，默认色 `#7A838D`，选中色 `#1F2733`。
+- 中央浮动 FAB：`56×56`，`#1F2733`，`Plus size=24 color #FFFFFF`，阴影 `shadows.buttonPrimary`；相对导航条上浮 `12pt`。
+
+---
+
+## 7. 通用组件
+
+### 7.1 IconBtn
+
+```tsx
+<IconBtn size=44>{children}</IconBtn>
+// 圆形白底半透 rgba(255,255,255,0.72)
+// shadows.iconButton
+// 内 icon size=20, strokeWidth=1.8, color=#15191D
+```
+
+### 7.2 TopBar
+
+```tsx
+<TopBar left={...} title="..." right={...} />
+// 高 44，内边距水平 20
+// 标题 fontSize 17 / weight 600 / color #15191D
+```
+
+### 7.3 PageContent
+
+内容容器，`paddingTop = 59 + 12 = 71`（状态栏下），水平 `padding:20`，`paddingBottom:120`（留给底部导航）。
+
+---
+
+## 8. 资源 & 图标库
+
+- Icon 库：`lucide-react`
+- 默认 `strokeWidth = 1.8`
+- 常用尺寸：`18 / 20 / 22 / 24`
+
+---
+
+## 9. 实现清单
+
+1. 建立 `tokens.ts` 导出 `T / font / shadows` 常量。
+2. 抽出 `PhoneFrame`, `PageContent`, `TopBar`, `IconBtn`, `BottomNav`, `TallyMark`, `TallyWordmark`, `AppIconCombined` 为独立组件。
+3. 页面按 §5 顺序实现；所有页面嵌入 `PhoneFrame` 即自动继承统一氛围光斑。
+4. 数字、金额统一 `font-variant-numeric: tabular-nums`（需手动加内联 style）。
+5. 手机真机暗色模式暂不支持（v1 仅实现 Light 主题）。
